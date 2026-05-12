@@ -11,9 +11,7 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Drivetrain;
-import frc.robot.commands.ResetWheels;
 import frc.robot.Constants;
-import frc.robot.commands.DrivePath;
 
 public class DriveWithGamepad extends Command {
     private final Drivetrain m_drive;
@@ -28,8 +26,6 @@ public class DriveWithGamepad extends Command {
     private IntegerSubscriber num_tag_sub = tag_table.getIntegerTopic("NumTags").subscribe(0);
 
     private final PIDController m_rotationPID = new PIDController(0.005, 0, 0);
-
-    boolean m_aligning = false;
 
     public DriveWithGamepad(Drivetrain drivetrain, XboxController controller) {
 

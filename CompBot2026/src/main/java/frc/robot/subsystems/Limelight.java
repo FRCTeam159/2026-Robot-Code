@@ -4,6 +4,9 @@ import static frc.robot.Constants.*;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.objects.LimelightHelpers;
+import edu.wpi.first.networktables.DoublePublisher;
+import edu.wpi.first.networktables.NetworkTable;
+import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 
@@ -13,10 +16,10 @@ public class Limelight extends SubsystemBase {
     // private DoubleSubscriber ty_sub = limelight_table.getDoubleTopic("ty").subscribe(0.0);
     // private DoubleSubscriber ta_sub = limelight_table.getDoubleTopic("ta").subscribe(0.0);
 
-    // private NetworkTable tag_table = NetworkTableInstance.getDefault().getTable("datatable");
-    // private DoublePublisher distance_pub = tag_table.getDoubleTopic("Distance").publish();
-    // private DoublePublisher offset_pub = tag_table.getDoubleTopic("Offset").publish();
-    // private DoublePublisher num_tag_pub = tag_table.getDoubleTopic("NumTags").publish();
+    private NetworkTable tag_table = NetworkTableInstance.getDefault().getTable("datatable");
+    private DoublePublisher distance_pub = tag_table.getDoubleTopic("Distance").publish();
+    private DoublePublisher offset_pub = tag_table.getDoubleTopic("Offset").publish();
+    private DoublePublisher num_tag_pub = tag_table.getDoubleTopic("NumTags").publish();
 
     private double distance_coefficient = 5;
 
@@ -43,6 +46,10 @@ public class Limelight extends SubsystemBase {
 
         //area the april tag takes on the screen
         double ta = LimelightHelpers.getTA("limelight");
+
+        offset_pub.set(tx);
+        num_tag_pub.set(LimelightHelpers.getTV("limelight") ? 1 : 0);
+        distance_pub.set(distance);
 
         SmartDashboard.putNumber("distance", distance);
         SmartDashboard.putNumber("ta distance", distance_coefficient / Math.sqrt(ta));

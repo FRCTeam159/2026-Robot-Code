@@ -24,7 +24,6 @@ import edu.wpi.first.cameraserver.CameraServer;
 import edu.wpi.first.cscore.CvSource;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.networktables.DoublePublisher;
-import edu.wpi.first.networktables.DoubleTopic;
 import edu.wpi.first.networktables.IntegerPublisher;
 import edu.wpi.first.networktables.NetworkTable;
 import edu.wpi.first.networktables.NetworkTableInstance;
@@ -39,7 +38,6 @@ public class TagDetector extends Thread {
   }
 
   private UsbCamera intakeCamera;
-  private UsbCamera cageCamera;
   public static double maxPoseError = 2;
 
   public static final double kVertOffset = -0.4;

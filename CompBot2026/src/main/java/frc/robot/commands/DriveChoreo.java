@@ -4,7 +4,6 @@
 
 package frc.robot.commands;
 
-import static frc.robot.Constants.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,12 +13,9 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Shooter;
-import edu.wpi.first.math.controller.HolonomicDriveController;
 import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import choreo.Choreo;
@@ -34,7 +30,6 @@ public class DriveChoreo extends Command {
 
     double more_time;
 
-    private double rotation_offset;
 
     boolean intaking = false;
     boolean shooting = false;
@@ -61,8 +56,6 @@ public class DriveChoreo extends Command {
 
     private double previous_sample = -1.0;
     private double previous_rotation = 0.0;
-
-    private double targetAngle;
 
     private Timer m_timer = new Timer();
 
@@ -92,7 +85,6 @@ public class DriveChoreo extends Command {
 
         previous_rotation = start_pose.getRotation().getRadians();
         
-        rotation_offset = start_pose.getRotation().getRadians();
 
         m_timer.reset();
         m_timer.start();

@@ -9,13 +9,9 @@ import edu.wpi.first.networktables.DoubleSubscriber;
 import edu.wpi.first.networktables.IntegerSubscriber;
 import edu.wpi.first.networktables.NetworkTable;
 import edu.wpi.first.networktables.NetworkTableInstance;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.utils.Averager;
-import frc.robot.objects.LimelightHelpers;
-import frc.robot.objects.LimelightHelpers.RawFiducial;
-import frc.robot.objects.LimelightHelpers.RawTarget;
 
 public class DriveToTag extends Command {
   /** Creates a new DriveToTag. */
@@ -24,8 +20,8 @@ public class DriveToTag extends Command {
   PIDController m_drivePID;
   PIDController m_rotationPID;
 
-  double m_target=1.75;
-  boolean m_started=false;
+  double m_target = 1.75;
+  boolean m_started = false;
 
   double average_tags;
   double previous_distance;
@@ -45,16 +41,12 @@ public class DriveToTag extends Command {
 
     m_drive = drive;
     addRequirements(drive);
-
-    System.out.println("Drive To Tag");
   }
 
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-    System.out.println("Starting drive to tag");
-
-    m_started=false;
+    m_started = false;
 
     m_drivePID.setSetpoint(m_target);
     m_drivePID.setTolerance(0.05);
@@ -66,49 +58,43 @@ public class DriveToTag extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    
 
     double tv = num_tag_sub.get();
     average_tags = tag_averager.getAve(tv);
 
-    if(average_tags>0){
+    if (average_tags > 0) {
       double x = distance_sub.get();
       double y = offset_sub.get();
 
-     if (tv != 0) {
-      previous_distance = x;
-     }
+      if (tv != 0) {
+        previous_distance = x;
+      }
 
       double d = m_drivePID.calculate(previous_distance, m_target);
       double r = m_rotationPID.calculate(y, 0);
 
       d = Math.max(-max_speed, Math.min(max_speed, d));
-
-     // System.out.println("distance = " + s + " correction = " + d);
       m_drive.drive(-d, 0, r, false);
-      m_started=true;
+      m_started = true;
     }
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    System.out.println("DriveToTag.end " + interrupted);
-   }
+  }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
 
-    if (m_started && average_tags==0) {
+    if (m_started && average_tags == 0) {
       System.out.println("Lost Tags");
       return true;
     }
 
     boolean atTarget = m_drivePID.atSetpoint();
 
-    if(atTarget)
-      System.out.println("DriveToTag Target Reached");
     return atTarget;
   }
 }

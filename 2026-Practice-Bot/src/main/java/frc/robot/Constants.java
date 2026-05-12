@@ -19,12 +19,7 @@ public class Constants {
     }
 
     public static test testMode = test.NONE;
-
-    // public static final double kBackRightOffset = -0.169434;
-    // public static final double kBackLeftOffset = -0.215332;
-    // public static final double kFrontRightOffset = -0.400635;
-    // public static final double kFrontLeftOffset = 0.039062;
-    // can ids for drive train
+    
     public static final double kBackRightOffset = -0.165771;
     public static final double kBackLeftOffset = -0.214844;
     public static final double kFrontRightOffset = -0.388672;
@@ -55,7 +50,7 @@ public class Constants {
     public static final int shooter_feeder = 15;
 
     public static final int mTest = 17;
-    
+
     public static final int kPigeonCanId = 30;
 
     static public final double kDriveGearRatio = 8.14; // MK4i drive (standard)
@@ -64,13 +59,13 @@ public class Constants {
     public static final double kWheelRadius = 1.88;
     public static final double kDistPerRot = (Units.inchesToMeters(kWheelRadius) * 2 * Math.PI) / kDriveGearRatio;
     public static final double kRadiansPerRot = Math.PI * 2 / kTurnGearRatio;
-  
+
     public static final double kRobotLength = Units.inchesToMeters(24); // Waffle side length
 
     public static final double kFrontWheelBase = Units.inchesToMeters(18.5); // distance bewteen front wheels
     public static final double kSideWheelBase = Units.inchesToMeters(18.5); // distance beteen side wheels
     public static final double kTrackRadius = 0.5
-        * Math.sqrt(kFrontWheelBase * kFrontWheelBase + kSideWheelBase * kSideWheelBase);
+            * Math.sqrt(kFrontWheelBase * kFrontWheelBase + kSideWheelBase * kSideWheelBase);
 
     public static final double kMaxVelocity = 1;
     public static final double kMaxAcceleration = 1;
@@ -85,6 +80,8 @@ public class Constants {
     public static final Translation2d m_backLeftLocation = new Translation2d(-delx, dely);
     public static final Translation2d m_backRightLocation = new Translation2d(-delx, -dely);
 
-    public static final ModuleConfig m_module_config = new ModuleConfig(Units.inchesToMeters(kWheelRadius), kMaxVelocity, 1, DCMotor.getNEO(4), 40, 4);
-    public static final RobotConfig m_robot_config = new RobotConfig(22.68, 10, m_module_config, m_frontLeftLocation, m_frontRightLocation, m_backLeftLocation, m_backRightLocation);
+    public static final ModuleConfig m_module_config = new ModuleConfig(Units.inchesToMeters(kWheelRadius),
+            kMaxVelocity, 1, DCMotor.getNEO(4), 40, 4);
+    public static final RobotConfig m_robot_config = new RobotConfig(22.68, 10, m_module_config, m_frontLeftLocation,
+            m_frontRightLocation, m_backLeftLocation, m_backRightLocation);
 }

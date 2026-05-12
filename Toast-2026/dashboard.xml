@@ -1,5 +1,11 @@
 <xml version="1.0">
 <dashboard>
+	<widget field="Bottom Shoot Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="0" y="226"/>
+	</widget>
+	<widget field="Top Shoot Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
+		<location x="0" y="206"/>
+	</widget>
 	<widget field="Close Shooting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
 		<location x="282" y="97"/>
 		<width>97</width>
@@ -41,12 +47,6 @@
 		<height>640</height>
 		<property name="Camera Choice" value="limelight"/>
 	</static-widget>
-	<widget field="Top Shoot Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="2" y="226"/>
-	</widget>
-	<widget field="Bottom Shoot Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="2" y="206"/>
-	</widget>
 	<widget field="rPath" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="418" y="62"/>
 	</widget>
@@ -105,9 +105,4 @@
 </dashboard>
 <live-window>
 </live-window>
-	<hidden field="limelight_Interface"/>
-	<hidden field="limelight_PipelineName"/>
-	<hidden field="ta distance"/>
-	<hidden field="Choreo Alerts"/>
-	<hidden field="limelight_Stream"/>
 </xml>

@@ -13,8 +13,8 @@ public class Autonomous {
     Shooter m_shoot;
     Intake m_intake;
 
-    double top_speed = -100; // RPM
-    double bottom_speed = 5600; // RPM
+    double far_top_speed = -100; // RPM
+    double far_bottom_speed = 5600; // RPM
 
     double close_top_speed = -700;
     double close_bottom_speed = 4400;
@@ -64,7 +64,7 @@ public class Autonomous {
             case CENTER:
                 return new SequentialCommandGroup(
                         new DriveChoreo(m_drivetrain, m_shoot, m_intake, "Full_Path", 0.5, true),
-                        new ShootForTime(m_drivetrain, m_shoot, m_intake, 7, top_speed, bottom_speed));
+                        new ShootForTime(m_drivetrain, m_shoot, m_intake, 7, far_top_speed, far_bottom_speed));
             case HUMAN:
                 return new SequentialCommandGroup(
                         new DriveChoreo(m_drivetrain, m_shoot, m_intake, "Human", 0.5, true),
@@ -73,7 +73,7 @@ public class Autonomous {
                 return new SequentialCommandGroup(
                         new DriveChoreo(m_drivetrain, m_shoot, m_intake, "Depot", 0.5, true),
                         new Wait(m_drivetrain, 0.02),
-                        new ShootForTime(m_drivetrain, m_shoot, m_intake, 5, top_speed, bottom_speed));
+                        new ShootForTime(m_drivetrain, m_shoot, m_intake, 5, far_top_speed, far_bottom_speed));
             case NEUTRAL_RIGHT:
                 return new SequentialCommandGroup(
                         new DriveChoreo(m_drivetrain, m_shoot, m_intake, "Neutral_Right_1", 0.5, true),

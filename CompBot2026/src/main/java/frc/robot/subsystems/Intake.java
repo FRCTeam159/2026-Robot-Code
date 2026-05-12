@@ -28,7 +28,8 @@ public class Intake extends SubsystemBase {
     public void setConfig() {
         intake_motor_1.setConfig(false, false, 1, 0.001, 0);
 
-        winch_motor.setLowerLimit(true);
+        winch_motor.setLowerLimit(false);
+        winch_motor.setUpperLimit(false);
         winch_motor.setConfig(false, true, 1 / winch_gear_ratio);
 
         winch_motor.reset();

@@ -7,7 +7,7 @@ import frc.robot.subsystems.SwerveModule;
 
 public class ResetWheels extends Command {
     Drivetrain m_drive;
-    
+
     Timer m_timer = new Timer();
 
     public ResetWheels(Drivetrain drive) {
@@ -17,7 +17,7 @@ public class ResetWheels extends Command {
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
         SwerveModule.optimize_enabled = false;
 
         m_drive.resetPositions();
@@ -33,12 +33,12 @@ public class ResetWheels extends Command {
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return m_timer.get() > 0.2;
     }
 
     @Override
-    public void end(boolean interrupted){
+    public void end(boolean interrupted) {
         SwerveModule.optimize_enabled = true;
     }
 }

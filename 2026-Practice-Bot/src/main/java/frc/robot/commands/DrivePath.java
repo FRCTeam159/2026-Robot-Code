@@ -29,7 +29,6 @@ import frc.robot.utils.PlotUtils;
 
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
-import com.pathplanner.lib.path.GoalEndState;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.trajectory.PathPlannerTrajectory;
 import com.pathplanner.lib.trajectory.PathPlannerTrajectoryState;
@@ -74,7 +73,6 @@ public class DrivePath extends Command {
   static boolean m_endAtTag = false;
 
   double last_heading = 0;
-  
 
   IntegerSubscriber nSub;
 
@@ -101,8 +99,7 @@ public class DrivePath extends Command {
     yPath = SmartDashboard.getNumber("yPath", yPath);
     rPath = SmartDashboard.getNumber("rPath", rPath);
 
-    System.out.println("Starting drive path");
-    //m_drive.resetPose(new Pose2d());
+    // m_drive.resetPose(new Pose2d());
     plot_type = frc.robot.utils.PlotUtils.PLOT_LOCATION;
 
     PlotUtils.initPlot();
@@ -117,12 +114,10 @@ public class DrivePath extends Command {
     pathdata.clear();
 
     elapsed = 0;
-
-    System.out.println("runtime:" + runtime + " states:" + states + " intervals:" + intervals);
   }
 
-  static public void setEndAtTag(boolean b){
-    m_endAtTag=b;
+  static public void setEndAtTag(boolean b) {
+    m_endAtTag = b;
   }
 
   // =================================================
@@ -139,19 +134,18 @@ public class DrivePath extends Command {
       PathPlannerTrajectoryState pstate = m_pptrajectory.sample(elapsed);
       speeds = m_ppcontroller.calculateRobotRelativeSpeeds(m_drive.getPose(), pstate);
 
-     } else {
+    } else {
 
-    reference = m_trajectory.sample(elapsed);
-    reference.velocityMetersPerSecond = 0;
+      reference = m_trajectory.sample(elapsed);
+      reference.velocityMetersPerSecond = 0;
 
+      double angle = Drivetrain.unwrap(last_heading, reference.poseMeters.getRotation().getDegrees());
+      last_heading = angle;
 
-    double angle = Drivetrain.unwrap(last_heading, reference.poseMeters.getRotation().getDegrees());
-    last_heading = angle;
+      Rotation2d rot = Rotation2d.fromDegrees(angle);
+      reference.poseMeters = new Pose2d(reference.poseMeters.getTranslation(), rot);
+      speeds = m_hcontroller.calculate(m_drive.getPose(), reference, rot);
 
-    Rotation2d rot = Rotation2d.fromDegrees(angle);
-    reference.poseMeters = new Pose2d(reference.poseMeters.getTranslation(), rot);
-    speeds = m_hcontroller.calculate(m_drive.getPose(), reference, rot);
-    
     }
 
     if (debug) {
@@ -194,13 +188,11 @@ public class DrivePath extends Command {
     if (m_endAtTag) {
       long n = nSub.get();
       if (n > 0) {
-        System.out.println("April tag detected");
         return true;
       }
     }
 
     if (elapsed >= runtime) {
-      System.out.println("DriveStraight Target Reached");
       return true;
     }
 
@@ -213,19 +205,20 @@ public class DrivePath extends Command {
   // programPath: build a two-point trajectory from variables
   // =================================================
 
-  PathPlannerTrajectory pathplannerProgramPath(){
+  PathPlannerTrajectory pathplannerProgramPath() {
     String path_name = "1m_Path";
     PathPlannerPath path;
 
     try {
-    path = PathPlannerPath.fromPathFile(path_name);
+      path = PathPlannerPath.fromPathFile(path_name);
     } catch (Exception e) {
       System.out.println("Error building pathplanner path: " + e);
       e.printStackTrace();
       return null;
     }
 
-    PathPlannerTrajectory traj = new PathPlannerTrajectory(path, new ChassisSpeeds(), Rotation2d.fromDegrees(0), m_robot_config);
+    PathPlannerTrajectory traj = new PathPlannerTrajectory(path, new ChassisSpeeds(), Rotation2d.fromDegrees(0),
+        m_robot_config);
     return traj;
   }
 
@@ -246,10 +239,12 @@ public class DrivePath extends Command {
   // getTrajectory: return a selected trajectory
   // =================================================
   boolean getTrajectory() {
-    System.out.format("DrivePath.getTrajectory: using_pathplanner=%b xPath=%f yPath=%f rPath=%f\n", using_pathplanner, xPath, yPath, rPath);
+    System.out.format("DrivePath.getTrajectory: using_pathplanner=%b xPath=%f yPath=%f rPath=%f\n", using_pathplanner,
+        xPath, yPath, rPath);
     double dist = Math.hypot(xPath, yPath);
     if (dist < 1e-6) {
-      System.out.println("[DrivePath] Warning: target distance appears to be zero — check xPath/yPath or SmartDashboard values");
+      System.out.println(
+          "[DrivePath] Warning: target distance appears to be zero — check xPath/yPath or SmartDashboard values");
     }
 
     if (using_pathplanner) {
@@ -259,13 +254,6 @@ public class DrivePath extends Command {
 
       runtime = m_pptrajectory.getTotalTimeSeconds();
       states = m_pptrajectory.getStates().size();
-
-      System.out.println("[DrivePath] PathPlanner trajectory created: totalTime=" + runtime + " states=" + states);
-      // Dump each state's toString() to help diagnose zero-duration trajectories
-      for (int i = 0; i < m_pptrajectory.getStates().size(); i++) {
-        Object s = m_pptrajectory.getStates().get(i);
-        System.out.println("[DrivePath] state[" + i + "] = " + s);
-      }
 
       PlotUtils.setInitialPose(m_pptrajectory.sample(0).pose, kFrontWheelBase);
       m_ppcontroller.setEnabled(true);
@@ -285,7 +273,7 @@ public class DrivePath extends Command {
     return true;
 
   }
-  
+
   // *********************** plotting methods *******************/
 
   // =================================================
@@ -308,7 +296,7 @@ public class DrivePath extends Command {
         state.poseMeters,
         m_drive.getPose(),
         kFrontWheelBase);
-    
+
     pathdata.add(pd);
   }
 
@@ -328,7 +316,7 @@ public class DrivePath extends Command {
         state.poseMeters, m_drive.getPose(),
         state.velocityMetersPerSecond, m_drive.getVelocity(),
         state.accelerationMetersPerSecondSq);
-    
+
     pathdata.add(pd);
   }
 

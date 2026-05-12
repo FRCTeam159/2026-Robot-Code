@@ -3,17 +3,12 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import frc.robot.commands.DriveToTag;
-import frc.robot.commands.ShootForTime;
 import frc.robot.commands.Wait;
 import frc.robot.commands.DriveChoreo;
 import frc.robot.commands.DrivePath;
-import frc.robot.commands.DriveStraight;
-import frc.robot.commands.ResetWheels;
 
 public class Autonomous {
     Drivetrain m_drivetrain;
-    Test m_shoot;
 
     enum AutoMode {
         CENTER,
@@ -26,11 +21,10 @@ public class Autonomous {
 
     static SendableChooser<AutoMode> m_autochooser = new SendableChooser<AutoMode>();
     double m_Target = 1;
-    // distance for everything is in meters
+    // distances are in meters
 
-    public Autonomous(Drivetrain drivetrain, Test shoot) {
+    public Autonomous(Drivetrain drivetrain) {
         m_drivetrain = drivetrain;
-        m_shoot = shoot;
 
         m_autochooser.addOption("Center Full", AutoMode.CENTER);
         m_autochooser.addOption("Human Pickup", AutoMode.HUMAN);
@@ -43,56 +37,45 @@ public class Autonomous {
     }
 
     public SequentialCommandGroup getCommand() {
-        // m_driveStraitTarget = SmartDashboard.getNumber("target", 0);
         DrivePath.setEndAtTag(false);
         AutoMode automode = m_autochooser.getSelected();
         return getAutoSequence(automode);
-        // driveToTag();
-        // return new SequentialCommandGroup(new DriveToTag(m_drivetrain));
     }
 
     private SequentialCommandGroup getAutoSequence(AutoMode automode) {
-     switch (automode) {
-        default:
-            return null;
-        case CENTER:
-            return new SequentialCommandGroup(
-                new DriveChoreo(m_drivetrain, m_shoot, "Full_Path_1", 1, true),
-                new Wait(m_drivetrain, 3),
-                new DriveChoreo(m_drivetrain, m_shoot, "Full_Path_2", 1, false)
-            );
-        case HUMAN:
-            return new SequentialCommandGroup(
-                new DriveChoreo(m_drivetrain, m_shoot, "Human_1", 0.5, true),
-                new Wait(m_drivetrain, 3),
-                new DriveChoreo(m_drivetrain, m_shoot, "Human_2", 0.5,false)
-            );
-        case DEPOT:
-            return new SequentialCommandGroup(
-                new DriveChoreo(m_drivetrain, m_shoot, "Depot", 0.5,true),
-                new Wait(m_drivetrain, 0.02)
-            );
-        case NEUTRAL_RIGHT:
-            return new SequentialCommandGroup(
-                new DriveChoreo(m_drivetrain, m_shoot,"Neutral_Right_1", 0.5, true),
-                //new Wait(m_drivetrain, 1),
-                new DriveChoreo(m_drivetrain, m_shoot, "Neutral_Right_2", 0.5, false)
-            );
-        case NEUTRAL_LEFT:
-            return new SequentialCommandGroup(
-                new DriveChoreo(m_drivetrain, m_shoot, "Neutral_Left_1", 0.5,true),
-                //new Wait(m_drivetrain, 1),
-                new DriveChoreo(m_drivetrain, m_shoot, "Neutral_Left_2", 0.5, false)
-            );
-        case TEST:
-            return new SequentialCommandGroup(
-                new DriveChoreo(m_drivetrain, m_shoot, "Test", 2,true)
-            );
+        switch (automode) {
+            default:
+                return null;
+            case CENTER:
+                return new SequentialCommandGroup(
+                        new DriveChoreo(m_drivetrain, "Full_Path_1", 1, true),
+                        new Wait(m_drivetrain, 3),
+                        new DriveChoreo(m_drivetrain, "Full_Path_2", 1, false));
+            case HUMAN:
+                return new SequentialCommandGroup(
+                        new DriveChoreo(m_drivetrain, "Human_1", 0.5, true),
+                        new Wait(m_drivetrain, 3),
+                        new DriveChoreo(m_drivetrain, "Human_2", 0.5, false));
+            case DEPOT:
+                return new SequentialCommandGroup(
+                        new DriveChoreo(m_drivetrain, "Depot", 0.5, true),
+                        new Wait(m_drivetrain, 0.02));
+            case NEUTRAL_RIGHT:
+                return new SequentialCommandGroup(
+                        new DriveChoreo(m_drivetrain, "Neutral_Right_1", 0.5, true),
+                        new DriveChoreo(m_drivetrain, "Neutral_Right_2", 0.5, false));
+            case NEUTRAL_LEFT:
+                return new SequentialCommandGroup(
+                        new DriveChoreo(m_drivetrain, "Neutral_Left_1", 0.5, true),
+                        new DriveChoreo(m_drivetrain, "Neutral_Left_2", 0.5, false));
+            case TEST:
+                return new SequentialCommandGroup(
+                        new DriveChoreo(m_drivetrain, "Test", 2, true));
         }
     }
 
     public void endAuto() {
-        
+
     }
 
     public void initAuto() {

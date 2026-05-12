@@ -18,8 +18,8 @@ public class ShootWithGamepad extends Command {
     boolean spewing = false;
     boolean intaking = false;
     boolean out_taking = false;
-    boolean arm_up = false;
-    boolean arm_stationary = false;
+    boolean arm_up = true;
+    boolean arm_stationary = true;
 
     boolean close_shot = false;
 
@@ -35,12 +35,11 @@ public class ShootWithGamepad extends Command {
     double intake_speed = 3000; // RPM 4000
     double winch_speed = 0.5;
 
-    final double close_top_speed = -700;
-    final double close_bottom_speed = 4400;
-    //-700, 4400
+    double close_top_speed = -700;
+    double close_bottom_speed = 4400;
 
-    final double far_top_speed = -100;
-    final double far_bottom_speed = 5600; 
+    double far_top_speed = -100;
+    double far_bottom_speed = 5600; 
 
     Timer m_timer;
 
@@ -57,10 +56,6 @@ public class ShootWithGamepad extends Command {
 
         close_shot = false;
 
-        SmartDashboard.putNumber("Shooter Feed Speed", feeder_speed);
-        SmartDashboard.putNumber("Shooter Roll Speed", roller_speed);
-        SmartDashboard.putNumber("Intake Speed", intake_speed);
-
         SmartDashboard.putBoolean("Intaking", intaking);
         SmartDashboard.putBoolean("Shooting", shooting);
         SmartDashboard.putBoolean("Spewing", spewing);
@@ -68,6 +63,15 @@ public class ShootWithGamepad extends Command {
         SmartDashboard.putBoolean("Arm Stationary", arm_stationary);
 
         SmartDashboard.putBoolean("Close Shooting", close_shot);
+
+        SmartDashboard.putNumber("Current Top Shoot Speed", top_speed);
+        SmartDashboard.putNumber("Current Bottom Shoot Speed", bottom_speed);
+
+        SmartDashboard.putNumber("Close Top Shoot Speed", close_top_speed);
+        SmartDashboard.putNumber("Close Bottom Shoot Speed", close_bottom_speed);
+
+        SmartDashboard.putNumber("Far Top Shoot Speed", far_top_speed);
+        SmartDashboard.putNumber("Far Bottom Shoot Speed", far_bottom_speed);
     }
 
     public void execute() {
@@ -77,26 +81,31 @@ public class ShootWithGamepad extends Command {
         SmartDashboard.putBoolean("Spewing", spewing);
         SmartDashboard.putBoolean("Intaking", intaking);
 
-        feeder_speed = SmartDashboard.getNumber("Shooter Feed Speed", feeder_speed); // Duty Cycle
-        roller_speed = SmartDashboard.getNumber("Shooter Roll Speed", roller_speed); // Duty Cycle
-        intake_speed = SmartDashboard.getNumber("Intake Speed", intake_speed) / 60; // RPM --> Rot per sec
+        far_top_speed = SmartDashboard.getNumber("Far Top Shoot Speed", far_top_speed);
+        far_bottom_speed = SmartDashboard.getNumber("Far Bottom Shoot Speed", far_bottom_speed);
+
+        close_top_speed = SmartDashboard.getNumber("Close Top Shoot Speed", close_top_speed);
+        close_bottom_speed = SmartDashboard.getNumber("Close Bottom Shoot Speed", close_bottom_speed);
 
         arm_up = SmartDashboard.getBoolean("Arm Up", arm_up);
         arm_stationary = SmartDashboard.getBoolean("Arm Stationary", arm_stationary);
-        // distance = SmartDashboard.getNumber("distance", distance);
+        distance = SmartDashboard.getNumber("distance", distance);
 
-        // if (distance < 20) {
-        // //Replace equation with whatever lines up most with real samples
-        // bottom_speed = (1787.597 * Math.sqrt(distance)) + 3052.6338;
-        // top_speed = 214.79 * distance * distance - 1187
-        // }
+        SmartDashboard.putNumber("Top Shoot Speed", top_speed);
+        SmartDashboard.putNumber("Bottom Shoot Speed", bottom_speed);
 
         shooting = m_controller.getRightTriggerAxis() > 0.5;
         shootFeeding = m_controller.getRightBumperButton();
         out_taking = m_controller.getXButton();
         intaking = m_controller.getLeftBumperButton();
 
-        if(m_controller.getYButton() || (shooting && !shootFeeding)){
+        if(m_controller.getLeftTriggerAxis() > 0){
+            if (distance < 8) {
+                //Replace equation with whatever lines up most with real samples
+                bottom_speed = (1787.597 * Math.sqrt(distance)) + 3052.6338;
+                top_speed = 214.79 * distance * distance - 1187;
+            }
+        }else if(m_controller.getYButton() || (shooting && !shootFeeding)){
             top_speed = far_top_speed / 60;
             bottom_speed = far_bottom_speed / 60;
             close_shot = false;
@@ -133,7 +142,7 @@ public class ShootWithGamepad extends Command {
                     m_timer.start();
                 }
 
-                if (shootFeeding && m_timer.get() > 4) {
+                if (shootFeeding && m_timer.get() > 2.5) {
                     m_Intake.goto_shoot_position();
                 } else {
                     m_Intake.open_intake();

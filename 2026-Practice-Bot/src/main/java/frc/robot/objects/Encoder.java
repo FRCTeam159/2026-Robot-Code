@@ -10,32 +10,34 @@ public class Encoder {
     CANcoder can_encoder;
     CANcoderConfiguration config = new CANcoderConfiguration();
 
-    double offset=0;
+    double offset = 0;
 
+    /** creates can_encoder and configures it */
     public Encoder(int id) {
-        //creates can_encoder and configures it
+        
         can_encoder = new CANcoder(id);
         config.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
         can_encoder.getConfigurator().apply(config);
     }
 
+
+    /** Sets offset and reconfigures the encoder */
     public void setOffset(double new_offset) {
-        //Sets offset and reconfigures the encoder
         offset = new_offset;
         config.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
         config.MagnetSensor.MagnetOffset = -offset;
         can_encoder.getConfigurator().apply(config);
     }
-    
+
     public double getPosition() {
         StatusSignal<Angle> val = can_encoder.getPosition(true);
-        double pos =val.getValueAsDouble();
+        double pos = val.getValueAsDouble();
         return pos;
     }
 
-    public double getAbsolutePosition() {// return rotations
+    public double getAbsolutePosition() {
         StatusSignal<Angle> val = can_encoder.getAbsolutePosition(true);
-        return val.getValueAsDouble()-offset; 
+        return val.getValueAsDouble() - offset;
     }
 
 }

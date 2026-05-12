@@ -1,7 +1,6 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.subsystems.Intake;
@@ -49,9 +48,11 @@ public class ShootForTime extends Command {
         m_Shoot.shoot(top_speed, bottom_speed, feeder_speed, roller_speed);
 
         if (m_timer.get() > 2) {
-            m_intake.change_target(m_intake.getTarget() > 1.25 ? -0.05 : 0);
+            m_intake.goto_shoot_position();
         }
 
+        m_intake.spin();
+        
         m_drive.drive(0, 0, 0, false);
     }
 

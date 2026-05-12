@@ -2,27 +2,19 @@ package frc.robot.subsystems;
 
 import static frc.robot.Constants.*;
 
-import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.config.RobotConfig;
-
-import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.commands.DrivePath;
 import frc.robot.objects.DriveGyro;
 
 public class Drivetrain extends SubsystemBase {
-  static public boolean debug = false;
-  static public boolean debug_angles = false;
 
   boolean m_percisionDriving = false;
 
@@ -34,13 +26,12 @@ public class Drivetrain extends SubsystemBase {
   public SwerveModule m_backLeft = new SwerveModule(kBl_Drive, kBl_Turn, kBl_Encoder, 3);
   private SwerveModule m_backRight = new SwerveModule(kBr_Drive, kBr_Turn, kBr_Encoder, 4);
 
-  public static String chnlnames[] = { "FL", "FR", "BL", "BR" };
-
-  private final SwerveModule[] modules = { m_frontLeft, m_frontRight, m_backLeft, m_backRight };
+  // Don't change this order, some functions rely on it
+  public static String chnlnames[] = { "FL", "FR", "BR", "BL" };
+  private final SwerveModule[] modules = { m_frontLeft, m_frontRight, m_backRight, m_backLeft };
 
   private final SwerveDriveKinematics m_kinematics = new SwerveDriveKinematics(
-      m_frontLeftLocation, m_frontRightLocation, m_backLeftLocation, m_backRightLocation);
-
+      m_frontLeftLocation, m_frontRightLocation, m_backRightLocation, m_backLeftLocation);
   private SwerveModulePosition[] m_positions = {
       new SwerveModulePosition(), new SwerveModulePosition(),
       new SwerveModulePosition(), new SwerveModulePosition() };
@@ -50,7 +41,6 @@ public class Drivetrain extends SubsystemBase {
   DriveGyro m_gyro = new DriveGyro(DriveGyro.gyros.PIGEON);
   double last_heading = 0;
   Pose2d m_pose;
-  boolean m_resetting = false;
   public static boolean m_fieldOriented = false;
   boolean m_disabled = true;
 
@@ -58,23 +48,20 @@ public class Drivetrain extends SubsystemBase {
 
   public boolean useOffsets = true;
 
-  
-
   // public Drivetrain() {
-  //   init();
+  // init();
 
-  //   RobotConfig config;
-  //   try{
-  //     config = RobotConfig.fromGUISettings();
-  //   } catch (Exception e) {
-  //     e.printStackTrace();
-  //   }
-
-  //   AutoBuilder.configure( 
-  //     this::getPose
-  //   )
+  // RobotConfig config;
+  // try{
+  // config = RobotConfig.fromGUISettings();
+  // } catch (Exception e) {
+  // e.printStackTrace();
   // }
 
+  // AutoBuilder.configure(
+  // this::getPose
+  // )
+  // }
 
   public void setConfig() {
     m_frontRight.setConfig(false, kDistPerRot);
@@ -114,7 +101,7 @@ public class Drivetrain extends SubsystemBase {
   public boolean disabled() {
     return m_disabled;
   }
-  
+
   public void enable() {
     m_disabled = false;
     for (int i = 0; i < modules.length; i++) {
@@ -129,10 +116,10 @@ public class Drivetrain extends SubsystemBase {
     }
   }
 
-  public void setFieldOriented(boolean v){
+  public void setFieldOriented(boolean v) {
     m_fieldOriented = v;
     if (v)
-    m_gyro.reset();
+      m_gyro.reset();
     SmartDashboard.putBoolean("Field Oriented", m_fieldOriented);
   }
 
@@ -144,10 +131,10 @@ public class Drivetrain extends SubsystemBase {
     double angle = m_gyro.getAngle();
 
     // the angle returned by the gyro does not reset to 0 when it wraps around
-    //angle = unwrap(last_heading, angle);
+    // angle = unwrap(last_heading, angle);
 
     last_heading = angle;
-    
+
     return Rotation2d.fromDegrees(angle);
   }
 
@@ -179,49 +166,46 @@ public class Drivetrain extends SubsystemBase {
     m_pose = pose;
   }
 
-  public void resetWheels() {
-    for (int i = 0; i < modules.length; i++) {
-      modules[i].resetWheel();
-    }
-  }
-
   public void resetOdometry() {
-      resetOdometry(new Pose2d(0, 0, new Rotation2d()));
+    resetOdometry(new Pose2d(0, 0, new Rotation2d()));
   }
-
 
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
     // target_angle += rot * m_turnScale;
 
     // double current_angle = getRotation2d().getDegrees();
-    
+
     // if (Math.abs(target_angle - current_angle) < 0.5){
-    //   current_angle = target_angle;
+    // current_angle = target_angle;
     // }//else if (Math.abs(angle_diff) < 1){
-    // //   angle_diff = Math.signum(angle_diff) * Math.sqrt(Math.abs(angle_diff));
+    // // angle_diff = Math.signum(angle_diff) * Math.sqrt(Math.abs(angle_diff));
     // // }
 
-    double turn_speed = rot;//turn_pid_controller.calculate(current_angle, target_angle);
+    double turn_speed = rot;// turn_pid_controller.calculate(current_angle, target_angle);
 
     SwerveModuleState[] swerveModuleStates = m_kinematics.toSwerveModuleStates(
         fieldRelative
-            ? ChassisSpeeds.fromFieldRelativeSpeeds(xSpeed * m_driveScale, ySpeed * m_driveScale, turn_speed, getRotation2d())
+            ? ChassisSpeeds.fromFieldRelativeSpeeds(xSpeed * m_driveScale, ySpeed * m_driveScale, turn_speed,
+                getRotation2d())
             : new ChassisSpeeds(xSpeed * m_driveScale, ySpeed * m_driveScale, turn_speed));
     SwerveDriveKinematics.desaturateWheelSpeeds(swerveModuleStates, kMaxVelocity);
     for (int i = 0; i < modules.length; i++)
-      //modules[i].setDesiredStateSpeed(swerveModuleStates[i]);
+      modules[i].setDesiredState(swerveModuleStates[i]);
 
-        modules[i].setDesiredState(swerveModuleStates[i]);
-
-    //updateOdometry();
+    // updateOdometry();
   }
 
- 
+  /** Puts wheels in a cross pattern that prevents the robot from moving */
+  public void crossWheels() {
+    for (int i = 0; i < modules.length; i++) {
+      modules[i].setDesiredState(
+          // Alternate 45 and -45 degrees
+          new SwerveModuleState(0, Rotation2d.fromDegrees(45 * ((i % 2) * 2 - 1))));
+    }
+  }
 
   public void reset() {
     m_disabled = true;
-    if (debug)
-      System.out.println("Drivetrain.reset");
     for (int i = 0; i < modules.length; i++) {
       modules[i].reset();
     }
@@ -269,38 +253,25 @@ public class Drivetrain extends SubsystemBase {
     count++;
   }
 
-  // reset wheels turn motor to starting position
-  public void resetWheels(boolean begin) {
-    if (begin) {
-      m_resetting = true;
-      System.out.println("Drivetrain-ALIGNING_WHEELS");
-    }
-    for (int i = 0; i < modules.length; i++) {
-      modules[i].resetWheel();
-    }
+  /**
+   * Resets wheels to their starting orientation.
+   * <p>Must be called every frame, not just once.
+   * May be overridden by other calls to drivetrain.drive().
+  */
+  public void resetWheels() {
+    //drive forward by an amount too small to move
+    drive(1e-3, 0, 0, false);
   }
 
-  // return true if all wheels are reset
-  public boolean wheelsReset() {
-    for (int i = 0; i < modules.length; i++) {
-      if (!modules[i].wheelReset())
-        return false;
-    }
-    if (m_resetting)
-      System.out.println("Drivetrain-WHEELS_ALIGNED");
-    m_resetting = false;
-    return true;
-  }
-  
   public void log() {
     Pose2d pose = getPose();
     String s = String.format(" X:%-5.2f Y:%-5.2f H:%-4.1f D:%-3.1f V:%-3.1f",
-        pose.getX(), pose.getY(), pose.getRotation().getDegrees(), getDistance(), getVelocity());
+      pose.getX(), pose.getY(), pose.getRotation().getDegrees(), getDistance(), getVelocity());
     SmartDashboard.putString("Pose", s);
 
     m_fieldOriented = SmartDashboard.getBoolean("Field Oriented", m_fieldOriented);
     SmartDashboard.putNumber("Gyro", m_gyro.getAngle());
-    
+
     SmartDashboard.putNumber("Drive Distance", getDistance());
 
     displayAngles();
@@ -308,9 +279,9 @@ public class Drivetrain extends SubsystemBase {
 
   // removes heading discontinuity at 180 degrees
   public static double unwrap(double previous_angle, double new_angle) {
-    double d = new_angle - previous_angle;
-    d = d >= 180 ? d - 360 : (d <= -180 ? d + 360 : d);
-    return previous_angle + d;
+    double angle_diff = new_angle - previous_angle;
+    //Modified floor mod
+    return previous_angle + (angle_diff - 360 * Math.round(angle_diff / 360));
   }
 
   @Override
