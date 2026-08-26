@@ -13,13 +13,6 @@ import edu.wpi.first.math.util.Units;
 
 /** Add your docs here. */
 public class Constants {
-
-    public enum test {
-        CLIMBER, ONEROLLER, TWOROLLERS, ARMGYRO, ARMMOTOR, NONE
-    }
-
-    public static test testMode = test.NONE;
-    
     public static final double kBackRightOffset = -0.165771;
     public static final double kBackLeftOffset = -0.214844;
     public static final double kFrontRightOffset = -0.388672;

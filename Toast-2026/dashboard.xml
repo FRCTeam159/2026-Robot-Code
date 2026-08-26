@@ -1,10 +1,10 @@
 <xml version="1.0">
 <dashboard>
 	<widget field="Bottom Shoot Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="0" y="226"/>
+		<location x="3" y="130"/>
 	</widget>
 	<widget field="Top Shoot Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="0" y="206"/>
+		<location x="3" y="110"/>
 	</widget>
 	<widget field="Close Shooting" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
 		<location x="282" y="97"/>
@@ -28,9 +28,6 @@
 		<location x="283" y="56"/>
 		<width>66</width>
 		<height>13</height>
-	</widget>
-	<widget field="Test Voltage" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="549" y="4"/>
 	</widget>
 	<widget field="Intake Speed" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="3" y="287"/>
@@ -58,25 +55,14 @@
 		<location x="416" y="9"/>
 		<width>110</width>
 	</widget>
-	<widget field="tags" type="String" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="5" y="115"/>
-		<width>121</width>
-		<height>19</height>
-	</widget>
 	<widget field="Drive Distance" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
 		<location x="5" y="467"/>
-	</widget>
-	<widget field="Offset" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="6" y="163"/>
-	</widget>
-	<widget field="angle" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="6" y="139"/>
 	</widget>
 	<widget field="SendableChooser[0]" type="String Chooser" class="edu.wpi.first.smartdashboard.gui.elements.Chooser">
 		<location x="2" y="309"/>
 	</widget>
 	<widget field="distance" type="Number" class="edu.wpi.first.smartdashboard.gui.elements.TextBox">
-		<location x="5" y="186"/>
+		<location x="6" y="226"/>
 		<width>113</width>
 	</widget>
 	<widget field="Field Oriented" type="Boolean" class="edu.wpi.first.smartdashboard.gui.elements.BooleanBox">
@@ -105,4 +91,16 @@
 </dashboard>
 <live-window>
 </live-window>
+	<hidden field="limelight_Interface"/>
+	<hidden field="limelight_PipelineName"/>
+	<hidden field="Test Voltage"/>
+	<hidden field="Drive Scale"/>
+	<hidden field="Turn Scale"/>
+	<hidden field="angle"/>
+	<hidden field="ta distance"/>
+	<hidden field="Choreo Alerts"/>
+	<hidden field="limelight_Stream"/>
+	<hidden field="PathPlanner"/>
+	<hidden field="tags"/>
+	<hidden field="Offset"/>
 </xml>
