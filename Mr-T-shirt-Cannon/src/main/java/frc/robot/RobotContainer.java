@@ -7,19 +7,15 @@ package frc.robot;
 import frc.robot.Subsystems.Drivetrain;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.RunCommand;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj.XboxController;
+import frc.robot.Commands.DriveWithGamepad;
 
 public class RobotContainer {
   private final Drivetrain m_Drivetrain = new Drivetrain();
-  private final CommandXboxController m_driverController = new CommandXboxControll(0);
+  private final XboxController m_driverController = new XboxController(0);
 
   public RobotContainer() {
-    m_Drivetrain.setDefaultCommand(
-      new RunCommand(
-        ()
-      )
-    );
+    m_Drivetrain.setDefaultCommand(new DriveWithGamepad(m_Drivetrain, m_driverController));
     configureBindings();
   }
 
